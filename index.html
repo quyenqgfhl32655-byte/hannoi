@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khám Phá Hà Nội - Ngàn Năm Văn Hiến & Tinh Hoa Ẩm Thực</title>
+    
+    <!-- Google Fonts: Be Vietnam Pro & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        hanoi: {
+                            red: '#B91C1C',      // Đỏ son Thăng Long
+                            crimson: '#991B1B',  // Đỏ trầm cổ kính
+                            gold: '#D97706',     // Vàng hoàng cung
+                            amber: '#F59E0B',    // Vàng hoa cúc
+                            jade: '#047857',     // Xanh lục bảo Hồ Gươm
+                            com: '#65A30D',      // Xanh cốm non làng Vòng
+                            cream: '#FDFBF7',    // Nền giấy dó / kem ấm áp
+                            sand: '#F5EFE6',     // Nền phụ ấm
+                            ink: '#1C1917'       // Mực tàu đậm
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(28, 25, 23, 0.08)',
+                        'card': '0 15px 35px -10px rgba(185, 28, 28, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles & 3D Interactive Mechanics */
+        body {
+            background-color: #FDFBF7;
+            color: #1C1917;
+            overflow-x: hidden;
+        }
+
+        /* Họa tiết trống đồng / hoa văn cổ chìm tinh tế */
+        .bg-heritage-pattern {
+            background-image: radial-gradient(#D97706 0.75px, transparent 0.75px), radial-gradient(#B91C1C 0.75px, #FDFBF7 0.75px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            background-color: #FDFBF7;
+        }
+
+        /* 3D Viewer Stage Styles */
+        .perspective-container {
+            perspective: 1200px;
+            user-select: none;
+        }
+
+        .panorama-3d-stage {
+            transform-style: preserve-3d;
+            transition: transform 0.12s ease-out;
+            cursor: grab;
+        }
+
+        .panorama-3d-stage:active {
+            cursor: grabbing;
+        }
+
+        .floating-3d-badge {
+            transform: translateZ(45px);
+            box-shadow: 0 20px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        .floating-3d-caption {
+            transform: translateZ(30px);
+        }
+
+        /* Hiệu ứng thẻ nổi nhẹ */
+        .place-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .place-card:hover {
+            transform: translateY(-6px);
+        }
+
+        /* Thanh cuộn tùy chỉnh */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F5EFE6;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B91C1C;
+        }
+
+        /* Animation cho Quiz & Modal */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-modal {
+            animation: fadeInScale 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-hanoi-red selection:text-white">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-hanoi-cream/95 backdrop-blur-md border-b border-amber-200/70 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 md:h-20">
+                <!-- Logo cách điệu Khuê Văn Các -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-hanoi-red to-hanoi-crimson flex items-center justify-center text-amber-300 shadow-md group-hover:scale-105 transition-transform">
+                        <!-- Custom SVG Khuê Văn Các -->
+                        <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 24L32 10L52 24H12Z" fill="#FCD34D"/>
+                            <path d="M8 30H56L50 24H14L8 30Z" fill="#F59E0B"/>
+                            <rect x="18" y="30" width="28" height="18" rx="2" stroke="#FCD34D" stroke-width="3"/>
+                            <circle cx="32" cy="39" r="5" stroke="#FCD34D" stroke-width="2.5"/>
+                            <line x1="32" y1="30" x2="32" y2="34" stroke="#FCD34D" stroke-width="2"/>
+                            <line x1="32" y1="44" x2="32" y2="48" stroke="#FCD34D" stroke-width="2"/>
+                            <line x1="23" y1="39" x2="27" y2="39" stroke="#FCD34D" stroke-width="2"/>
+                            <line x1="37" y1="39" x2="41" y2="39" stroke="#FCD34D" stroke-width="2"/>
+                            <path d="M12 52H52" stroke="#FCD34D" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-serif font-bold text-xl md:text-2xl text-hanoi-red tracking-tight block leading-none">Hà Nội Ký</span>
+                        <span class="text-[11px] font-medium uppercase tracking-widest text-hanoi-jade">Ngàn Năm Văn Hiến</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-stone-700">
+                    <a href="#tong-quan" class="hover:text-hanoi-red transition-colors py-2">Tổng quan</a>
+                    <a href="#lich-su-san-vat" class="hover:text-hanoi-red transition-colors py-2">Lịch sử & Sản vật</a>
+                    <a href="#kham-pha" class="hover:text-hanoi-red transition-colors py-2">Di tích & Điểm đến</a>
+                    <a href="#am-thuc" class="hover:text-hanoi-red transition-colors py-2">Góc Ẩm thực</a>
+                </nav>
+
+                <!-- CTA Quiz & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#quiz-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-gradient-to-r from-hanoi-red to-amber-600 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg hover:brightness-110 transition-all">
+                        <i class="fa-solid fa-gamepad"></i>
+                        <span>Thử tài Thổ địa</span>
+                    </a>
+                    
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl bg-amber-100/80 text-hanoi-red hover:bg-amber-200 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-hanoi-cream border-t border-amber-200 px-4 pt-3 pb-5 space-y-2 shadow-xl">
+            <a href="#tong-quan" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-amber-100/70 hover:text-hanoi-red">
+                <i class="fa-solid fa-landmark w-6 text-hanoi-gold"></i> Tổng quan Thủ đô
+            </a>
+            <a href="#lich-su-san-vat" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-amber-100/70 hover:text-hanoi-red">
+                <i class="fa-solid fa-scroll w-6 text-hanoi-red"></i> Lịch sử & Sản vật quý
+            </a>
+            <a href="#kham-pha" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-amber-100/70 hover:text-hanoi-red">
+                <i class="fa-solid fa-map-location-dot w-6 text-hanoi-jade"></i> Khám phá Di tích & 3D
+            </a>
+            <a href="#am-thuc" class="mobile-link block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-amber-100/70 hover:text-hanoi-red">
+                <i class="fa-solid fa-bowl-food w-6 text-amber-600"></i> Góc Ẩm thực Hà Thành
+            </a>
+            <a href="#quiz-section" class="mobile-link block px-4 py-3 rounded-xl font-bold text-white bg-hanoi-red text-center mt-2">
+                <i class="fa-solid fa-trophy mr-1"></i> Chơi Mini-game Đố Vui
+            </a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="relative overflow-hidden bg-stone-900 text-white">
+        <!-- Background Image with Fallback -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Cầu Thê Húc và Hồ Hoàn Kiếm Hà Nội" 
+                 onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/991B1B/FCD34D?text=Th%E1%BB%A7+%C4%90%C3%B4+H%C3%A0+N%E1%BB%99i+-+Ng%C3%A0n+N%C4%83m+V%C4%83n+Hi%E1%BA%BFn';"
+                 class="w-full h-full object-cover object-center opacity-55 scale-105">
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-900/70 to-hanoi-crimson/40"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 lg:py-28">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/40 backdrop-blur-sm text-amber-300 text-xs sm:text-sm font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                        <span>Cẩm nang Du lịch & Văn hóa Tương tác dành cho Học sinh & Du khách</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                        Chạm vào hồn cốt <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400">
+                            Thủ Đô Hà Nội
+                        </span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-stone-200 max-w-2xl leading-relaxed">
+                        Hành trình ngược dòng thời gian hơn 1.000 năm Thăng Long – Đông Đô – Hà Nội. Khám phá những di tích rêu phong qua góc nhìn 3D sống động, thưởng thức tinh hoa ẩm thực phố cổ và thử tài kiến thức thổ địa ngay hôm nay!
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#kham-pha" class="px-7 py-4 rounded-2xl bg-hanoi-red hover:bg-red-700 text-white font-bold text-sm sm:text-base shadow-lg shadow-red-900/40 transition-all flex items-center gap-2.5 group">
+                            <span>Bắt đầu hành trình</span>
+                            <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#am-thuc" class="px-7 py-4 rounded-2xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-utensils text-amber-300"></i>
+                            <span>Bản đồ Ẩm thực</span>
+                        </a>
+                    </div>
+
+                    <!-- 3 Chỉ số nổi bật -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/15 max-w-xl">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-amber-300">1010+</p>
+                            <p class="text-xs sm:text-sm text-stone-300">Năm lịch sử hào hùng</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-emerald-300">36</p>
+                            <p class="text-xs sm:text-sm text-stone-300">Phố phường cổ kính</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-rose-300">Top 1</p>
+                            <p class="text-xs sm:text-sm text-stone-300">Điểm đến ẩm thực Châu Á</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thẻ minh họa Tháp Rùa / Hồ Gươm nổi 3D nhẹ ở Hero -->
+                <div class="lg:col-span-5 hidden sm:block">
+                    <div class="relative mx-auto max-w-md animate-float">
+                        <div class="rounded-3xl overflow-hidden border-4 border-amber-300/40 shadow-2xl bg-stone-800">
+                            <img src="https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=800&q=80" 
+                                 alt="Nhịp sống Hà Nội" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x600/047857/FDFBF7?text=H%E1%BB%93+Ho%C3%A0n+Ki%E1%BA%BFm+-+H%C3%A0+N%E1%BB%99i';"
+                                 class="w-full h-80 object-cover">
+                            <div class="p-5 bg-gradient-to-t from-stone-950 via-stone-900 to-stone-900/95">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="px-3 py-1 rounded-full bg-hanoi-jade/30 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                                        <i class="fa-solid fa-location-dot mr-1"></i> Trái tim Thủ đô
+                                    </span>
+                                    <span class="text-amber-300 text-xs font-semibold"><i class="fa-solid fa-cube mr-1"></i> Hỗ trợ xem 3D</span>
+                                </div>
+                                <h3 class="font-serif text-xl font-bold text-white">Hồ Hoàn Kiếm & Phố Cổ</h3>
+                                <p class="text-xs text-stone-300 mt-1">Nơi giao thoa giữa truyền thuyết Rùa Vàng trả gươm và nhịp sống trẻ trung bên những gánh hàng rong.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TỔNG QUAN & DÒNG CHẢY LỊCH SỬ ==================== -->
+    <section id="tong-quan" class="py-16 md:py-20 bg-heritage-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-red-100 text-hanoi-red text-xs font-bold uppercase tracking-wider mb-3">
+                    Tổng quan địa lý & Văn hóa
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mb-4">
+                    Hà Nội – Nơi Lắng Hồn Núi Sông Ngàn Năm
+                </h2>
+                <p class="text-stone-600 text-base sm:text-lg leading-relaxed">
+                    Nằm ở trung tâm đồng bằng sông Hồng trù phú, Hà Nội không chỉ là trung tâm chính trị, văn hóa, giáo dục của cả nước mà còn là "bảo tàng sống" lưu giữ những giá trị truyền thống thanh lịch của người Tràng An.
+                </p>
+            </div>
+
+            <!-- 3 Cột Tổng quan nhanh -->
+            <div class="grid md:grid-cols-3 gap-6 mb-16">
+                <div class="bg-white rounded-3xl p-7 shadow-soft border border-amber-100 hover:border-hanoi-red/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-red-100 text-hanoi-red flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-dragon"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Đất Rồng Bay (1010)</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Mùa thu năm Canh Tuất 1010, vua Lý Thái Tổ ban <em>Chiếu dời đô</em> từ Hoa Lư ra thành Đại La, thấy rồng vàng bay lên nên đặt tên kinh đô mới là <strong>Thăng Long</strong>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-soft border border-amber-100 hover:border-hanoi-jade/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-hanoi-jade flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Thành Phố Trong Sông</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Tên gọi <strong>Hà Nội</strong> (nghĩa là "bên trong sông") chính thức ra đời năm 1831 dưới triều vua Minh Mạng, được bao bọc bởi sông Hồng phù sa và hàng trăm hồ đầm thơ mộng.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-3xl p-7 shadow-soft border border-amber-100 hover:border-hanoi-gold/30 transition-all">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-hanoi-gold flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-dove"></i>
+                    </div>
+                    <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">Thành Phố Vì Hòa Bình</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed">
+                        Năm 1999, UNESCO vinh danh Hà Nội là <em>"Thành phố vì hòa bình"</em> đầu tiên tại khu vực Châu Á - Thái Bình Dương nhờ bề dày lịch sử, sự thân thiện và sức sống sáng tạo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dòng chảy lịch sử & Sản vật độc đáo -->
+            <div id="lich-su-san-vat" class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-amber-200/70">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-hanoi-jade">Tinh hoa nghề truyền thống</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1">
+                            Tứ Đại Sản Vật Độc Đáo Đất Hà Thành
+                        </h3>
+                    </div>
+                    <p class="text-sm text-stone-500 max-w-md">
+                        Mỗi thức quà quê đều kết tinh từ đôi bàn tay khéo léo và tâm hồn tinh tế của nghệ nhân các làng nghề ven đô.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <!-- Sản vật 1 -->
+                    <div class="group rounded-2xl bg-hanoi-sand/70 p-5 border border-lime-200 hover:bg-lime-50 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-lime-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase text-lime-700 bg-lime-200/70 px-2.5 py-0.5 rounded-full">Quà mùa thu</span>
+                        <h4 class="font-serif text-lg font-bold text-stone-900 mt-2">Cốm Làng Vòng</h4>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Hạt nếp non rang thơm, giã tay dẻo quánh, gói trong lá sen xanh ngát và buộc bằng sợi rơm nếp vàng ươm.
+                        </p>
+                    </div>
+
+                    <!-- Sản vật 2 -->
+                    <div class="group rounded-2xl bg-hanoi-sand/70 p-5 border border-rose-200 hover:bg-rose-50 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-rose-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-mug-hot"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase text-rose-700 bg-rose-200/70 px-2.5 py-0.5 rounded-full">Thiên cổ đệ nhất trà</span>
+                        <h4 class="font-serif text-lg font-bold text-stone-900 mt-2">Trà Sen Tây Hồ</h4>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Trà Tân Cương hảo hạng ướp cùng gạo sen Bách Diệp hồ Tây qua 7 lần ủ công phu, hương thơm thanh khiết khó quên.
+                        </p>
+                    </div>
+
+                    <!-- Sản vật 3 -->
+                    <div class="group rounded-2xl bg-hanoi-sand/70 p-5 border border-amber-200 hover:bg-amber-50 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-jar"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase text-amber-800 bg-amber-200/70 px-2.5 py-0.5 rounded-full">Di sản 700 năm</span>
+                        <h4 class="font-serif text-lg font-bold text-stone-900 mt-2">Gốm Sứ Bát Tràng</h4>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Nổi tiếng với men lam, men ngọc, men rạn cổ tinh xảo. Du khách và học sinh có thể tự tay nặn gốm tại làng.
+                        </p>
+                    </div>
+
+                    <!-- Sản vật 4 -->
+                    <div class="group rounded-2xl bg-hanoi-sand/70 p-5 border border-purple-200 hover:bg-purple-50 transition-all">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-600 text-white flex items-center justify-center text-xl mb-4 shadow-sm group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-ribbon"></i>
+                        </div>
+                        <span class="text-[11px] font-bold uppercase text-purple-700 bg-purple-200/70 px-2.5 py-0.5 rounded-full">Lụa Hà Đông</span>
+                        <h4 class="font-serif text-lg font-bold text-stone-900 mt-2">Lụa Vạn Phúc</h4>
+                        <p class="text-xs text-stone-600 mt-2 leading-relaxed">
+                            Mềm mại, mát rượi mùa hè và ấm áp mùa đông với hoa văn vân mây tinh tế vang danh từ thời phong kiến.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KHU VỰC KHÁM PHÁ CHÍNH (LỌC & 3D VIEWER) ==================== -->
+    <section id="kham-pha" class="py-16 md:py-24 bg-hanoi-sand/60 border-y border-amber-200/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-hanoi-jade text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-vr-cardboard"></i> Khám phá tương tác & Góc nhìn 3D
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900 mb-3">
+                    Hành Trình Qua Các Danh Thắng Thủ Đô
+                </h2>
+                <p class="text-stone-600 text-sm sm:text-base">
+                    Chọn nhóm chủ đề bên dưới để lọc địa điểm yêu thích. Bấm <strong>"Xem chi tiết & 3D"</strong> trên từng thẻ để xoay góc nhìn không gian 3D và khám phá bí mật văn hóa!
+                </p>
+            </div>
+
+            <!-- Thanh Bộ Lọc Danh Mục (Không tải lại trang) -->
+            <div id="filter-buttons" class="flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-10">
+                <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all shadow-sm bg-hanoi-red text-white">
+                    <i class="fa-solid fa-compass mr-1.5"></i> Tất cả điểm đến
+                </button>
+                <button data-filter="di-tich" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-stone-700 hover:bg-amber-100 border border-stone-200">
+                    <i class="fa-solid fa-landmark mr-1.5 text-hanoi-red"></i> Văn Miếu & Di tích
+                </button>
+                <button data-filter="pho-co" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-stone-700 hover:bg-amber-100 border border-stone-200">
+                    <i class="fa-solid fa-archway mr-1.5 text-hanoi-jade"></i> Phố cổ & Hồ Gươm
+                </button>
+                <button data-filter="tham-quan" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-stone-700 hover:bg-amber-100 border border-stone-200">
+                    <i class="fa-solid fa-camera-retro mr-1.5 text-amber-600"></i> Địa điểm tham quan
+                </button>
+                <button data-filter="an-uong" class="filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all bg-white text-stone-700 hover:bg-amber-100 border border-stone-200">
+                    <i class="fa-solid fa-utensils mr-1.5 text-orange-600"></i> Tụ tập ăn uống
+                </button>
+            </div>
+
+            <!-- Lưới hiển thị các Thẻ Địa Điểm (Render tự động bằng JS) -->
+            <div id="places-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Nội dung thẻ sẽ được JavaScript đổ vào đây -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== GÓC ẨM THỰC ĐẶC SẮC ==================== -->
+    <section id="am-thuc" class="py-16 md:py-24 bg-hanoi-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i class="fa-solid fa-fire-burner mr-1"></i> Bản đồ Vị giác Hà Thành
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">
+                        Góc Ẩm Thực Nhất Định Phải Thử
+                    </h2>
+                </div>
+                <p class="text-stone-600 text-sm sm:text-base max-w-md">
+                    Ẩm thực Hà Nội không cầu kỳ phô trương mà tinh tế ở sự cân bằng gia vị, nước dùng trong thanh và cách thưởng thức đầy nghệ thuật.
+                </p>
+            </div>
+
+            <!-- Lưới Món ăn đặc sản (Render từ dữ liệu JS) -->
+            <div id="food-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Nội dung món ăn sẽ được JavaScript đổ vào đây -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MINI-GAME: THỬ TÀI THỔ ĐỊA HÀ NỘI ==================== -->
+    <section id="quiz-section" class="py-16 md:py-24 bg-gradient-to-br from-hanoi-crimson via-red-900 to-stone-950 text-white relative overflow-hidden">
+        <!-- Trang trí vòng tròn mờ -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-star"></i> Góc Vui Học Dành Cho Học Sinh & Du Khách
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold">
+                    Mini-Game: Thử Tài "Thổ Địa" Hà Nội
+                </h2>
+                <p class="text-stone-300 text-sm sm:text-base mt-2">
+                    Trả lời 5 câu hỏi thú vị về lịch sử, danh thắng và đặc sản Hà Nội để nhận danh hiệu danh giá!
+                </p>
+            </div>
+
+            <!-- Khung Quiz Tương Tác -->
+            <div class="bg-white text-stone-900 rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-amber-400/30">
+                <!-- Màn hình Bắt đầu Quiz -->
+                <div id="quiz-start-screen" class="text-center py-6 space-y-6">
+                    <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-100 text-hanoi-red flex items-center justify-center text-4xl shadow-inner">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900">Bạn hiểu Hà Nội đến đâu?</h3>
+                        <p class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto mt-2">
+                            Vượt qua 5 thử thách trắc nghiệm nhanh kèm lời giải thích kiến thức cực kỳ thú vị. Sẵn sàng chưa nào?
+                        </p>
+                    </div>
+                    <button id="start-quiz-btn" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-hanoi-red to-amber-600 text-white font-bold text-base shadow-lg hover:scale-105 transition-transform inline-flex items-center gap-2">
+                        <i class="fa-solid fa-play"></i> Bắt đầu thử thách ngay
+                    </button>
+                </div>
+
+                <!-- Màn hình Đang Chơi Quiz -->
+                <div id="quiz-play-screen" class="hidden space-y-6">
+                    <!-- Thanh tiến trình & Điểm số -->
+                    <div class="flex items-center justify-between gap-4">
+                        <span id="quiz-progress-text" class="text-xs sm:text-sm font-bold text-hanoi-red bg-red-50 px-3.5 py-1.5 rounded-full">
+                            Câu 1 / 5
+                        </span>
+                        <div class="flex-1 h-2.5 bg-stone-100 rounded-full overflow-hidden">
+                            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-hanoi-red to-amber-500 transition-all duration-300" style="width: 20%;"></div>
+                        </div>
+                        <span id="quiz-score-badge" class="text-xs sm:text-sm font-bold text-hanoi-jade bg-emerald-50 px-3.5 py-1.5 rounded-full">
+                            Điểm: 0
+                        </span>
+                    </div>
+
+                    <!-- Nội dung câu hỏi -->
+                    <div>
+                        <h3 id="quiz-question-text" class="font-serif text-xl sm:text-2xl font-bold text-stone-900 leading-snug">
+                            Câu hỏi sẽ hiển thị tại đây...
+                        </h3>
+                    </div>
+
+                    <!-- Các lựa chọn đáp án -->
+                    <div id="quiz-options-container" class="grid gap-3">
+                        <!-- Các nút đáp án render bởi JS -->
+                    </div>
+
+                    <!-- Hộp giải thích đáp án -->
+                    <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 sm:p-5 border text-sm leading-relaxed">
+                        <p id="quiz-feedback-title" class="font-bold mb-1"></p>
+                        <p id="quiz-feedback-desc" class="text-stone-700"></p>
+                    </div>
+
+                    <!-- Nút câu tiếp theo -->
+                    <div class="flex justify-end">
+                        <button id="next-question-btn" class="hidden px-6 py-3 rounded-xl bg-stone-900 hover:bg-hanoi-red text-white font-bold text-sm transition-colors items-center gap-2">
+                            <span>Câu tiếp theo</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Màn hình Kết Quả Quiz -->
+                <div id="quiz-result-screen" class="hidden text-center py-4 space-y-6">
+                    <div id="result-icon-box" class="w-24 h-24 mx-auto rounded-full bg-amber-100 text-amber-600 flex items-center justify-center text-5xl shadow-md">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-hanoi-jade">Danh hiệu của bạn</span>
+                        <h3 id="result-rank-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-hanoi-red mt-1">
+                            Chuyên Gia Thổ Địa Hà Nội
+                        </h3>
+                        <p id="result-score-summary" class="text-lg font-bold text-stone-800 mt-2">
+                            Bạn trả lời đúng 5/5 câu hỏi!
+                        </p>
+                        <p id="result-message" class="text-stone-600 text-sm sm:text-base max-w-lg mx-auto mt-2">
+                            Tuyệt vời! Kiến thức về văn hóa và ẩm thực Hà Nội của bạn thật đáng ngưỡng mộ.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button id="restart-quiz-btn" class="px-7 py-3.5 rounded-2xl bg-hanoi-red hover:bg-red-700 text-white font-bold text-sm shadow-md transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-right"></i> Chơi lại thử thách
+                        </button>
+                        <a href="#kham-pha" class="px-7 py-3.5 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-sm transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-map"></i> Khám phá thêm di tích
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-stone-950 text-stone-300 pt-14 pb-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-12 gap-10 pb-10 border-b border-stone-800">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-hanoi-red flex items-center justify-center text-amber-300 font-bold">
+                            <i class="fa-solid fa-torii-gate"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-white">Hà Nội Ký</span>
+                    </div>
+                    <p class="text-sm text-stone-400 leading-relaxed">
+                        Dự án học tập trải nghiệm môn Địa lý – Lịch sử – Giáo dục địa phương dành cho học sinh và du khách yêu mến Thủ đô Hà Nội ngàn năm văn hiến.
+                    </p>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-stone-900 border border-stone-800 text-xs text-amber-300">
+                        <i class="fa-solid fa-heart text-hanoi-red"></i>
+                        <span>Chung tay giữ gìn và lan tỏa bản sắc văn hóa Việt Nam</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-bold text-white uppercase text-xs tracking-wider">Khám phá nhanh</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#tong-quan" class="hover:text-amber-300 transition-colors">Tổng quan Thủ đô</a></li>
+                        <li><a href="#lich-su-san-vat" class="hover:text-amber-300 transition-colors">Tứ đại sản vật Hà Thành</a></li>
+                        <li><a href="#kham-pha" class="hover:text-amber-300 transition-colors">Di tích & Góc nhìn 3D</a></li>
+                        <li><a href="#am-thuc" class="hover:text-amber-300 transition-colors">Tinh hoa Ẩm thực</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-bold text-white uppercase text-xs tracking-wider">Thông tin Dự án Học tập</h4>
+                    <div class="p-4 rounded-2xl bg-stone-900/90 border border-stone-800 text-xs space-y-1.5 text-stone-400">
+                        <p><strong class="text-stone-200">Chủ đề:</strong> Khám phá Du lịch & Ẩm thực Thủ đô Hà Nội</p>
+                        <p><strong class="text-stone-200">Đối tượng:</strong> Học sinh THCS/THPT & Du khách</p>
+                        <p><strong class="text-stone-200">Tính năng:</strong> Lọc tương tác, Trải nghiệm không gian 3D & Đố vui Thổ địa</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-stone-500">
+                <p>© 2025 Dự án Học tập Văn hóa & Du lịch Hà Nội. Thiết kế với niềm tự hào Việt Nam.</p>
+                <p>Hình ảnh minh họa từ Unsplash & Đồ họa Vector tùy chỉnh.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL CHI TIẾT ĐỊA ĐIỂM & 3D VIEWER ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-stone-950/80 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-4xl bg-hanoi-cream rounded-3xl shadow-2xl border border-amber-200 overflow-hidden my-auto animate-modal">
+            <!-- Header Modal -->
+            <div class="flex items-center justify-between px-6 py-4 bg-white border-b border-amber-100">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-category-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-hanoi-red">
+                        Di tích lịch sử
+                    </span>
+                    <span class="text-xs text-stone-500 hidden sm:inline"><i class="fa-solid fa-cube text-hanoi-gold mr-1"></i> Chế độ xem tương tác 3D</span>
+                </div>
+                <button id="close-modal-btn" aria-label="Đóng cửa sổ" class="w-9 h-9 rounded-full bg-stone-100 hover:bg-hanoi-red hover:text-white text-stone-600 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Nội dung cuộn bên trong Modal -->
+            <div class="max-h-[82vh] overflow-y-auto p-5 sm:p-8 space-y-7">
+                <!-- Tiêu đề địa điểm / món ăn -->
+                <div>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-extrabold text-stone-900">
+                        Văn Miếu - Quốc Tử Giám
+                    </h3>
+                    <p id="modal-subtitle" class="text-sm text-stone-600 mt-1 flex items-center gap-1.5">
+                        <i class="fa-solid fa-location-dot text-hanoi-red"></i>
+                        <span>Số 58 Phố Quốc Tử Giám, Quận Đống Đa, Hà Nội</span>
+                    </p>
+                </div>
+
+                <!-- KHU VỰC TRẢI NGHIỆM KHÔNG GIAN 3D TƯƠNG TÁC -->
+                <div class="bg-stone-900 rounded-2xl p-4 sm:p-5 text-white shadow-inner">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-amber-300">
+                            <i class="fa-solid fa-vr-cardboard"></i>
+                            <span>Góc Nhìn Không Gian 3D Tương Tác (Kéo chuột / Chạm để xoay góc nhìn)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="toggle-zoom-3d" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Phóng to
+                            </button>
+                            <button id="reset-3d-btn" class="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-semibold transition-colors">
+                                <i class="fa-solid fa-rotate mr-1"></i> Cân bằng
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sân khấu 3D CSS Perspective -->
+                    <div class="perspective-container relative h-64 sm:h-80 rounded-xl overflow-hidden bg-stone-950 flex items-center justify-center">
+                        <div id="panorama-stage" class="panorama-3d-stage relative w-full h-full flex items-center justify-center">
+                            <!-- Ảnh nền có chiều sâu -->
+                            <img id="modal-3d-image" src="" alt="Góc nhìn 3D" class="w-full h-full object-cover rounded-xl transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-transparent to-stone-950/30 pointer-events-none"></div>
+                            
+                            <!-- Thẻ nổi 3D (Floating 3D Layer) -->
+                            <div class="floating-3d-badge absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-hanoi-red/90 backdrop-blur-md border border-amber-300/50 text-xs font-bold text-white flex items-center gap-1.5 pointer-events-none">
+                                <i class="fa-solid fa-compass text-amber-300"></i>
+                                <span id="modal-3d-angle-label">Góc nhìn 3D: Chính diện</span>
+                            </div>
+
+                            <!-- Chú thích không gian nổi -->
+                            <div class="floating-3d-caption absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-stone-900/80 backdrop-blur-md border border-white/15 pointer-events-none">
+                                <p id="modal-3d-caption" class="text-xs sm:text-sm text-stone-100 font-medium">
+                                    Mô tả không gian kiến trúc 3D...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút chuyển các góc nhìn 360 độ giả lập -->
+                    <div id="modal-view-angles" class="flex flex-wrap gap-2 mt-3">
+                        <!-- Các nút góc nhìn render qua JS -->
+                    </div>
+                </div>
+
+                <!-- NỘI DUNG CHI TIẾT CHIA 2 CỘT -->
+                <div class="grid md:grid-cols-12 gap-6">
+                    <!-- Cột Trái: Lịch sử / Văn hóa / Hương vị -->
+                    <div class="md:col-span-7 space-y-5">
+                        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+                            <h4 id="modal-history-heading" class="font-serif text-lg font-bold text-hanoi-red mb-2.5 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open"></i> Giá trị Lịch sử & Văn hóa
+                            </h4>
+                            <p id="modal-history-text" class="text-sm text-stone-700 leading-relaxed space-y-2">
+                                Nội dung lịch sử chi tiết...
+                            </p>
+                        </div>
+
+                        <!-- Khối Đặc sản & Cách làm / Thưởng thức -->
+                        <div class="bg-amber-50/80 rounded-2xl p-5 border border-amber-200">
+                            <h4 class="font-serif text-lg font-bold text-amber-900 mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-bowl-rice text-amber-600"></i>
+                                <span id="modal-food-title">Đặc sản nhất định phải thử</span>
+                            </h4>
+                            <p id="modal-food-flavor" class="text-sm text-stone-700 mb-3 leading-relaxed"></p>
+                            
+                            <div class="space-y-2.5 text-xs sm:text-sm bg-white/90 p-4 rounded-xl border border-amber-200/70">
+                                <div>
+                                    <span class="font-bold text-hanoi-jade"><i class="fa-solid fa-utensils mr-1"></i> Cách thưởng thức chuẩn vị:</span>
+                                    <span id="modal-food-eat" class="text-stone-700"></span>
+                                </div>
+                                <div class="pt-2 border-t border-amber-100">
+                                    <span class="font-bold text-hanoi-red"><i class="fa-solid fa-kitchen-set mr-1"></i> Bí quyết / Cách làm đơn giản:</span>
+                                    <span id="modal-food-recipe" class="text-stone-700"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cột Phải: Mẹo du lịch & Điểm check-in -->
+                    <div class="md:col-span-5 space-y-5">
+                        <div class="bg-emerald-50/80 rounded-2xl p-5 border border-emerald-200">
+                            <h4 class="font-serif text-lg font-bold text-hanoi-jade mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-lightbulb text-emerald-600"></i> Mẹo Du Lịch & Học Tập
+                            </h4>
+                            <ul id="modal-tips-list" class="space-y-2.5 text-sm text-stone-700">
+                                <!-- Danh sách mẹo render bởi JS -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-stone-200/80 shadow-sm">
+                            <h4 class="font-bold text-sm uppercase tracking-wider text-stone-500 mb-3">
+                                Điểm nhấn không thể bỏ lỡ
+                            </h4>
+                            <div id="modal-highlights-tags" class="flex flex-wrap gap-2">
+                                <!-- Tags điểm nổi bật -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /**
+         * DỮ LIỆU ĐỊA DANH & DI TÍCH HÀ NỘI
+         * Sử dụng hình ảnh Unsplash chất lượng cao kèm fallback SVG an toàn
+         */
+        const PLACES_DATA = [
+            {
+                id: 'van-mieu',
+                category: 'di-tich',
+                categoryLabel: 'Văn Miếu & Di tích',
+                name: 'Văn Miếu - Quốc Tử Giám',
+                location: 'Số 58 Phố Quốc Tử Giám, Quận Đống Đa, Hà Nội',
+                highlight: 'Khuê Văn Các, 82 Bia Tiến sĩ được UNESCO vinh danh, Điện Đại Thành.',
+                mustTryFood: 'Bánh cuốn Thanh Trì & Chè sen nhãn lồng',
+                image: 'https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Khuê Văn Các',
+                        img: 'https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Gác Khuê Văn xây dựng năm 1805 với cửa tròn tượng trưng cho sao Khuê tỏa sáng – biểu tượng chính thức của Thủ đô Hà Nội.'
+                    },
+                    {
+                        label: 'Giếng Thiên Quang & Bia Tiến Sĩ',
+                        img: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1000&q=80',
+                        caption: '82 tấm bia đá đặt trên lưng rùa ghi danh 1.304 vị Tiến sĩ thời Lê – Mạc, biểu trưng cho truyền thống hiếu học ngàn đời.'
+                    }
+                ],
+                history: 'Được xây dựng vào năm 1070 dưới triều vua Lý Thánh Tông để thờ Khổng Tử và các bậc hiền triết. Đến năm 1076, vua Lý Nhân Tông cho lập Quốc Tử Giám bên cạnh – trở thành trường đại học đầu tiên của Việt Nam, nơi đào tạo hàng ngàn nhân tài cho đất nước.',
+                foodDetail: {
+                    name: 'Bánh cuốn nóng Thanh Trì & Chè sen',
+                    flavor: 'Lá bánh mỏng tang, trắng mịn như lụa, thoảng hương gạo mới và hành phi thơm lừng, chấm cùng nước mắm pha cà cuống dịu ngọt.',
+                    howToEat: 'Ăn nóng ngay khi vừa tráng xong, kèm chả quế Ước Lễ, rau mùi và một bát nước chấm ấm pha chút ớt tươi.',
+                    simpleRecipe: 'Pha bột gạo tẻ ngâm kỹ với nước lọc theo tỷ lệ 1:2, thêm chút muối. Tráng một lớp thật mỏng trên khuôn vải căng trên nồi nước sôi trong 20 giây, vớt ra thoa mỡ hành phi.'
+                },
+                tips: [
+                    'Trang phục lịch sự, kín đáo (không mặc quần đùi, váy ngắn trên đầu gối) khi vào khu vực điện thờ.',
+                    'Học sinh, sinh viên nhớ mang theo thẻ học sinh/sinh viên để được giảm 50% giá vé tham quan.',
+                    'Nên đi vào buổi sáng sớm (8h00) để tận hưởng không gian tĩnh lặng và chụp ảnh đẹp nhất dưới nắng nhẹ.'
+                ],
+                tags: ['Trường ĐH đầu tiên', 'Di sản tư liệu thế giới', 'Xin chữ đầu năm', 'Biểu tượng Hà Nội']
+            },
+            {
+                id: 'ho-guom-pho-co',
+                category: 'pho-co',
+                categoryLabel: 'Phố cổ & Hồ Gươm',
+                name: 'Hồ Hoàn Kiếm & 36 Phố Phường',
+                location: 'Quận Hoàn Kiếm, Trung tâm Thủ đô Hà Nội',
+                highlight: 'Tháp Rùa, Cầu Thê Húc sơn son, Đền Ngọc Sơn và phố đi bộ cuối tuần.',
+                mustTryFood: 'Kem Tràng Tiền, Phở Thìn Bờ Hồ & Cà phê trứng',
+                image: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Cầu Thê Húc & Đền Ngọc Sơn',
+                        img: 'https://images.unsplash.com/photo-1555921015-5532091f6026?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Cầu Thê Húc cong cong màu đỏ son hướng về phía mặt trời mọc, dẫn lối vào Đền Ngọc Sơn cổ kính giữa làn nước xanh lục.'
+                    },
+                    {
+                        label: 'Nhịp sống Phố Cổ Hà Nội',
+                        img: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Những ngôi nhà ống mái ngói thâm nâu đặc trưng của 36 phố phường mang tên các mặt hàng thủ công truyền thống như Hàng Đào, Hàng Bạc, Hàng Mã.'
+                    }
+                ],
+                history: 'Gắn liền với truyền thuyết vua Lê Lợi trả gươm báu Thuận Thiên cho Rùa Vàng sau khi đánh thắng giặc Minh thế kỷ XV. Xung quanh hồ là khu Phố Cổ hình thành từ thời Lý – Trần, nơi tập trung các phường nghề thủ công sầm uất bậc nhất kinh kỳ.',
+                foodDetail: {
+                    name: 'Cà phê Trứng Phố Cổ & Kem Tràng Tiền',
+                    flavor: 'Cà phê trứng béo ngậy lớp kem trứng đánh bông mịn như nhung, hòa quyện vị đắng đậm đà của cà phê phin Việt Nam mà hoàn toàn không tanh.',
+                    howToEat: 'Dùng thìa nhỏ nếm lớp kem trứng vàng ươm phía trên trước, sau đó khuấy nhẹ từ đáy cốc lên để thưởng thức trọn vị.',
+                    simpleRecipe: 'Đánh bông 2 lòng đỏ trứng gà tươi với 2 thìa sữa đặc và vài giọt mật ong bằng máy đánh trứng khoảng 5 phút, sau đó rót nhẹ lên tách cà phê đen nóng.'
+                },
+                tips: [
+                    'Cuối tuần (từ tối thứ 6 đến hết Chủ nhật), khu vực quanh Hồ Gươm trở thành phố đi bộ với nhiều trò chơi dân gian như ô ăn quan, nhảy dây.',
+                    'Nên đi bộ hoặc đi xe điện tham quan 36 phố phường để dễ dàng quan sát kiến trúc nhà cổ.',
+                    'Thử ghé phố Hàng Mã vào dịp Trung thu hoặc Tết để chiêm ngưỡng không gian rực rỡ sắc màu.'
+                ],
+                tags: ['Trái tim Thủ đô', 'Phố đi bộ cuối tuần', '36 Phố nghề', 'Kiến trúc nhà ống']
+            },
+            {
+                id: 'hoang-thanh',
+                category: 'di-tich',
+                categoryLabel: 'Văn Miếu & Di tích',
+                name: 'Hoàng Thành Thăng Long',
+                location: 'Số 19C Hoàng Diệu, Quận Ba Đình, Hà Nội',
+                highlight: 'Đoan Môn, Điện Kính Thiên, Cột cờ Hà Nội và Khu khảo cổ 18 Hoàng Diệu.',
+                mustTryFood: 'Bún thang Hà Nội & Bánh cốm Hàng Than',
+                image: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Cổng Đoan Môn Uy Nghi',
+                        img: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Đoan Môn là cổng chính dẫn vào Cấm Thành xưa, xây bằng đá và gạch vồ cổ kính, minh chứng cho quyền uy của các triều đại phong kiến Việt Nam.'
+                    },
+                    {
+                        label: 'Di sản Văn hóa Thế giới',
+                        img: 'https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Quần thể di tích lưu giữ dấu ấn liên tục suốt 13 thế kỷ từ thời Đại La qua Lý, Trần, Lê, Mạc đến Nguyễn.'
+                    }
+                ],
+                history: 'Được UNESCO công nhận là Di sản Văn hóa Thế giới vào năm 2010 đúng dịp kỷ niệm 1.000 năm Thăng Long - Hà Nội. Đây là trung tâm quyền lực chính trị suốt hơn một thiên niên kỷ của dân tộc Việt Nam.',
+                foodDetail: {
+                    name: 'Bún Thang Hà Nội',
+                    flavor: 'Món ăn cầu kỳ bậc nhất đất Hà Thành với nước dùng ninh từ xương gà và tôm khô trong vắt, ngọt thanh tự nhiên.',
+                    howToEat: 'Bát bún trình bày đẹp như bức tranh ngũ sắc gồm trứng tráng thái chỉ, giò lụa, thịt gà xé, nấm hương; ăn kèm chút mắm tôm và tinh dầu cà cuống.',
+                    simpleRecipe: 'Ninh xương gà và tôm khô lấy nước dùng trong. Xếp bún rối vào bát, bày thịt gà xé, trứng rán mỏng thái sợi và giò lụa lên trên rồi chan nước dùng sôi.'
+                },
+                tips: [
+                    'Đừng bỏ qua khu trưng bày hiện vật khảo cổ dưới lòng đất tại 18 Hoàng Diệu để thấy các tầng văn hóa chồng xếp lên nhau.',
+                    'Có tour trải nghiệm "Giải mã Hoàng thành Thăng Long" vào buổi tối cực kỳ hấp dẫn cho học sinh.',
+                    'Kết hợp tham quan Cột cờ Hà Nội và Bảo tàng Lịch sử Quân sự ngay kế bên.'
+                ],
+                tags: ['Di sản UNESCO', '1000 năm Thăng Long', 'Khảo cổ học', 'Điện Kính Thiên']
+            },
+            {
+                id: 'lang-bac-chua-mot-cot',
+                category: 'tham-quan',
+                categoryLabel: 'Địa điểm tham quan',
+                name: 'Quảng trường Ba Đình & Chùa Một Cột',
+                location: 'Đường Hùng Vương, Quận Ba Đình, Hà Nội',
+                highlight: 'Lăng Chủ tịch Hồ Chí Minh, Phủ Chủ tịch, Nhà sàn Bác Hồ và Chùa Một Cột.',
+                mustTryFood: 'Phở cuốn Ngũ Xã & Nem rán Hà Nội',
+                image: 'https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Chùa Một Cột (Diên Hựu Tự)',
+                        img: 'https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Kiến trúc độc đáo có một không hai dựng trên một cột đá giữa hồ Linh Chiểu, mô phỏng đóa hoa sen vươn lên từ mặt nước.'
+                    },
+                    {
+                        label: 'Không gian Quảng trường Ba Đình',
+                        img: 'https://images.unsplash.com/photo-1599708153386-62bf3f035c78?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Nơi Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập ngày 2/9/1945 khai sinh nước Việt Nam Dân chủ Cộng hòa.'
+                    }
+                ],
+                history: 'Quảng trường Ba Đình là nơi ghi dấu những sự kiện trọng đại nhất của lịch sử Việt Nam hiện đại. Ngay cạnh đó là Chùa Một Cột được vua Lý Thái Tông xây dựng năm 1049 với ước nguyện cầu phúc lâu dài cho đất nước.',
+                foodDetail: {
+                    name: 'Phở Cuốn Ngũ Xã',
+                    flavor: 'Bánh phở trắng mềm cuốn chặt thịt bò xào tỏi thơm lừng cùng rau xà lách, rau mùi tươi mát, thanh nhẹ không ngấy.',
+                    howToEat: 'Chấm ngập cuốn phở vào bát nước mắm chua ngọt pha đu đủ xanh thái lát mỏng, ăn kèm phở chiên phồng giòn rụm.',
+                    simpleRecipe: 'Trải lá bánh phở vuông, xếp rau xà lách, rau thơm và thịt bò xào chín tới lên trên, cuộn tròn chắc tay. Pha nước chấm từ mắm, đường, chanh, tỏi ớt.'
+                },
+                tips: [
+                    'Nên có mặt lúc 6h00 sáng (mùa hè) hoặc 6h30 sáng (mùa đông) để xem Lễ Thượng cờ trang nghiêm tại Quảng trường Ba Đình.',
+                    'Giữ trật tự, tắt chuông điện thoại và ăn mặc chỉnh tề khi vào viếng Lăng Bác (Lăng đóng cửa bảo dưỡng định kỳ vào thứ 2 và thứ 6).',
+                    'Sau khi tham quan, đi bộ khoảng 10 phút ra bán đảo Ngũ Xã để thưởng thức phở cuốn.'
+                ],
+                tags: ['Lịch sử dân tộc', 'Kiến trúc hoa sen', 'Lễ Thượng cờ', 'Nhà sàn Bác Hồ']
+            },
+            {
+                id: 'ta-hien-dong-xuan',
+                category: 'an-uong',
+                categoryLabel: 'Tụ tập ăn uống',
+                name: 'Phố Ẩm Thực Tạ Hiện & Chợ Đồng Xuân',
+                location: 'Phố Tạ Hiện – Đồng Xuân, Quận Hoàn Kiếm, Hà Nội',
+                highlight: 'Ngã tư quốc tế Tạ Hiện, Ngõ ẩm thực Đồng Xuân, Chợ đêm cuối tuần.',
+                mustTryFood: 'Bún chả que tre, Nem chua rán & Chè thập cẩm',
+                image: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Thiên đường Ẩm thực Đường phố',
+                        img: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Không khí nhộn nhịp với hàng chục món ăn vặt trứ danh của giới trẻ Hà Nội từ chiều muộn đến đêm khuya.'
+                    },
+                    {
+                        label: 'Chợ Đồng Xuân Lịch Sử',
+                        img: 'https://images.unsplash.com/photo-1583417319070-4a69db38a482?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Khu chợ lớn nhất khu phố cổ Hà Nội xây dựng từ năm 1889, nổi tiếng với ngõ chợ Đồng Xuân bán bún chả, bánh tôm, chè sắn.'
+                    }
+                ],
+                history: 'Chợ Đồng Xuân được xây dựng từ cuối thế kỷ XIX, từng là trung tâm giao thương sầm uất nhất Bắc Kỳ. Còn phố Tạ Hiện lưu giữ dãy nhà kiến trúc Pháp cổ, ngày nay trở thành điểm hẹn văn hóa - ẩm thực sôi động của học sinh, sinh viên và du khách quốc tế.',
+                foodDetail: {
+                    name: 'Nem Chua Rán Ngõ Tạm Thương & Bún Chả',
+                    flavor: 'Nem chua rán lớp vỏ ngoài giòn tan vàng ruộm, bên trong dẻo dai thơm mùi thịt lên men và thính gạo, chấm tương ớt cay nồng.',
+                    howToEat: 'Ăn nóng cùng củ đậu hoặc dưa chuột thái lát thanh mát để cân bằng vị giác.',
+                    simpleRecipe: 'Lăn nem chua sống qua lớp bột chiên xù mỏng, thả vào chảo dầu sôi ngập mặt chiên lửa vừa khoảng 3 phút cho vàng đều rồi vớt ra giấy thấm dầu.'
+                },
+                tips: [
+                    'Ngõ chợ Đồng Xuân chỉ dài khoảng 200m nhưng hội tụ đủ món ngon giá học sinh (từ 20.000đ - 45.000đ/món).',
+                    'Nếu đi vào tối thứ 6, 7, Chủ nhật, bạn có thể kết hợp dạo chợ đêm Hàng Đào - Đồng Xuân ngay phía trước.',
+                    'Nên hỏi giá trước khi gọi món tại các quán đông khách buổi tối.'
+                ],
+                tags: ['Thiên đường ăn vặt', 'Giá học sinh', 'Chợ đêm phố cổ', 'Sôi động về đêm']
+            },
+            {
+                id: 'lang-gom-bat-trang',
+                category: 'tham-quan',
+                categoryLabel: 'Địa điểm tham quan',
+                name: 'Làng Gốm Cổ Truyền Bát Tràng',
+                location: 'Xã Bát Tràng, Huyện Gia Lâm, Hà Nội (Ven sông Hồng)',
+                highlight: 'Bảo tàng Gốm Bát Tràng (7 bàn xoay khổng lồ), Chợ gốm và Sân chơi nặn gốm.',
+                mustTryFood: 'Canh măng mực Bát Tràng & Bánh tẻ Phú Nhi',
+                image: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=900&q=80',
+                views3D: [
+                    {
+                        label: 'Xưởng Gốm & Bàn Xoay Thủ Công',
+                        img: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Trải nghiệm tự tay vuốt nặn đất sét trên bàn xoay và vẽ hoa văn trang trí sản phẩm gốm của riêng mình.'
+                    },
+                    {
+                        label: 'Tinh Hoa Men Gốm Nghìn Năm',
+                        img: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Làng nghề hình thành từ thời Lý với nguồn đất sét trắng quý giá bên bờ tả ngạn sông Hồng.'
+                    }
+                ],
+                history: 'Theo sử sách, khi vua Lý Thái Tổ dời đô về Thăng Long năm 1010, 5 dòng họ làm gốm nổi tiếng ở Bồ Bát (Ninh Bình) đã theo vua ra kinh thành, chọn vùng đất nhiều đất sét trắng bên sông Hồng lập nên làng Bát Tràng.',
+                foodDetail: {
+                    name: 'Canh Măng Mực Bát Tràng',
+                    flavor: 'Món đặc sản cỗ truyền thống của người Bát Tràng với vị ngọt đậm của mực khô xé sợi hòa quyện cùng măng khô giòn sần sật.',
+                    howToEat: 'Thường được dùng nóng cùng xôi vò hoặc cơm trắng trong các dịp lễ hội làng nghề.',
+                    simpleRecipe: 'Măng khô luộc kỹ xé sợi nhỏ, mực khô nướng thơm xé tơi rồi xào săn với hành mỡ, sau đó ninh cùng nước dùng gà khoảng 30 phút cho ngấm vị.'
+                },
+                tips: [
+                    'Rất dễ dàng đến Bát Tràng bằng tuyến xe buýt số 47A xuất phát từ bến xe Long Biên (giá vé rất rẻ cho học sinh).',
+                    'Chi phí trải nghiệm tự nặn gốm chỉ khoảng 40.000đ - 60.000đ/người, bạn có thể mang thành phẩm về làm kỷ niệm.',
+                    'Đừng quên check-in tại tòa nhà Bảo tàng Gốm Bát Tràng với kiến trúc xoắn ốc độc đáo.'
+                ],
+                tags: ['Làng nghề 700 năm', 'Tự tay nặn gốm', 'Bảo tàng Gốm', 'Du lịch trải nghiệm']
+            }
+        ];
+
+        /**
+         * DỮ LIỆU GÓC ẨM THỰC ĐẶC SẮC HÀ NỘI
+         */
+        const FOODS_DATA = [
+            {
+                id: 'pho-bo',
+                name: 'Phở Bò Hà Nội',
+                tag: 'Quốc hồn quốc túy',
+                place: 'Phở Bát Đàn, Phở Thìn Lò Đúc, Phở Lý Quốc Sư',
+                desc: 'Nước dùng ninh từ xương ống bò suốt 12 tiếng cùng thảo quả, quế, hồi tạo nên hương thơm thanh tao, bánh phở mềm mượt cùng thịt bò tái chín ngọt mềm.',
+                image: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80',
+                views3D: [
+                    {
+                        label: 'Bát Phở Bò Truyền Thống',
+                        img: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Sự hòa quyện hoàn hảo giữa sắc trắng của bánh phở, màu hồng của thịt bò tái, xanh của hành hoa và nước dùng vàng óng.'
+                    }
+                ],
+                history: 'Phở Hà Nội ra đời đầu thế kỷ XX và nhanh chóng trở thành biểu tượng ẩm thực Việt Nam. Nhà văn Thạch Lam từng viết: "Phở là một thứ quà đặc biệt của Hà Nội, không phải chỉ riêng Hà Nội mới có, nhưng chính là vì chỉ ở Hà Nội mới ngon".',
+                foodDetail: {
+                    name: 'Bí quyết Phở Bò chuẩn vị Hà Thành',
+                    flavor: 'Thanh ngọt tự nhiên từ xương, không dùng nhiều rau giá như miền Nam mà tập trung tôn vinh hương vị nước dùng và thịt bò.',
+                    howToEat: 'Vắt một lát chanh tươi, thêm vài lát ớt đỏ, một chút giấm tỏi ngâm chua và ăn kèm quẩy giòn.',
+                    simpleRecipe: 'Nướng thơm gừng, hành khô, quế, hồi, thảo quả rồi cho vào nồi xương ống bò đã chần sạch, ninh nhỏ lửa 4-6 tiếng, hớt bọt liên tục để nước trong.'
+                },
+                tips: [
+                    'Người Hà Nội thường ăn phở vào buổi sáng sớm khi nước dùng vừa mở nồi ngon nhất.',
+                    'Thử gọi "phở tái lăn" (thịt bò xào nhanh trên lửa lớn với tỏi trước khi chan nước dùng) để cảm nhận vị béo thơm đặc biệt.'
+                ],
+                tags: ['Di sản ẩm thực', 'Ăn sáng Hà Nội', 'Ăn kèm quẩy giòn']
+            },
+            {
+                id: 'bun-cha',
+                name: 'Bún Chả Quạt Than Hoa',
+                tag: 'Tinh hoa phố cổ',
+                place: 'Bún chả Hàng Mành, Hàng Quạt, Lê Văn Hưu',
+                desc: 'Những miếng chả băm và chả miếng thịt ba chỉ tẩm ướp đậm đà, nướng xém cạnh trên than hoa thơm nức, thả vào bát nước chấm chua ngọt ấm nóng.',
+                image: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+                views3D: [
+                    {
+                        label: 'Mẹt Bún Chả Hà Nội',
+                        img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Mùi khói than hoa quyện hương thịt nướng lan tỏa khắp các con ngõ nhỏ Hà Nội mỗi buổi trưa.'
+                    }
+                ],
+                history: 'Bún chả là món ăn trưa kinh điển của người Hà Nội, từng được Tổng thống Mỹ Barack Obama thưởng thức cùng đầu bếp Anthony Bourdain tại phố Lê Văn Hưu năm 2016.',
+                foodDetail: {
+                    name: 'Bún Chả Nướng Than Hoa',
+                    flavor: 'Thịt nướng mềm ẩm, thơm mùi hành khô và nước hàng, quyện với nước mắm dấm đường có đu đủ xanh và cà rốt ngâm giòn.',
+                    howToEat: 'Gắp một đũa bún rối trắng ngần, thêm rau xà lách, kinh giới, tía tô rồi nhúng vào bát nước chấm đầy thịt nướng.',
+                    simpleRecipe: 'Ướp thịt ba chỉ thái mỏng với hành tím băm, nước mắm, đường, tiêu và chút mật ong trong 1 tiếng, sau đó kẹp vỉ nướng trên than hồng hoặc nồi chiên không dầu.'
+                },
+                tips: [
+                    'Thời điểm lý tưởng nhất để ăn bún chả là từ 11h00 đến 13h30 trưa.',
+                    'Có thể gọi thêm nem cua bể rán giòn ăn kèm để bữa trưa thêm tròn vị.'
+                ],
+                tags: ['Bữa trưa trứ danh', 'Nướng than hoa', 'Rau sống tươi mát']
+            },
+            {
+                id: 'cha-ca-la-vong',
+                name: 'Chả Cá Lã Vọng',
+                tag: 'Món ngon đặt tên phố',
+                place: 'Phố Chả Cá (Hàng Sơn xưa), Đường Thành',
+                desc: 'Cá lăng tươi tẩm nghệ và riềng mẻ nướng sơ, sau đó đảo nóng ngay tại bàn trên chảo mỡ cùng thật nhiều thì là và hành hoa xanh mướt.',
+                image: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=800&q=80',
+                views3D: [
+                    {
+                        label: 'Chảo Cá Lăng Thì Là Nóng Hổi',
+                        img: 'https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=1000&q=80',
+                        caption: 'Màu vàng ươm của nghệ, sắc xanh của thì là và tiếng xèo xèo vui tai ngay trên bàn ăn.'
+                    }
+                ],
+                history: 'Ra đời từ năm 1871 do gia đình họ Đoàn sáng tạo tại số 14 phố Hàng Sơn. Món ăn ngon đến mức người dân gọi luôn con phố ấy là Phố Chả Cá – một trong những con phố hiếm hoi trên thế giới được đặt tên theo một món ăn!',
+                foodDetail: {
+                    name: 'Chả Cá Lăng Hà Nội',
+                    flavor: 'Thịt cá lăng chắc ngọt, ít xương dăm, thơm nồng mùi riềng, nghệ, thì là và mắm tôm đánh sủi bọt.',
+                    howToEat: 'Cho bún tươi vào bát, gắp cá nóng và thì là lên trên, rắc lạc rang giã dập và rưới chút mắm tôm pha chanh ớt.',
+                    simpleRecipe: 'Phi lê cá lăng cắt miếng vuông, ướp với nước cốt nghệ, riềng giã nhỏ, mẻ chua và mắm tôm trong 30 phút. Áp chảo vàng hai mặt rồi cho thì là, hành lá cắt khúc vào đảo nhanh.'
+                },
+                tips: [
+                    'Nếu không ăn được mắm tôm, bạn có thể xin quán nước mắm chua ngọt thay thế.',
+                    'Thích hợp đi theo nhóm gia đình hoặc nhóm bạn 3-4 người để cùng quây quần bên chảo cá.'
+                ],
+                tags: ['Lịch sử 150 năm', 'Phố Chả Cá', 'Đặc sản tiến vua']
+            }
+        ];
+
+        /**
+         * DỮ LIỆU MINI-GAME QUIZ: THỬ TÀI THỔ ĐỊA HÀ NỘI (5 CÂU HỎI)
+         */
+        const QUIZ_QUESTIONS = [
+            {
+                question: 'Vua Lý Thái Tổ đã ban Chiếu dời đô từ Hoa Lư về thành Đại La và đặt tên kinh đô mới là Thăng Long vào năm nào?',
+                options: [
+                    'A. Năm 938',
+                    'B. Năm 1010',
+                    'C. Năm 1070',
+                    'D. Năm 1831'
+                ],
+                correctIndex: 1,
+                explanation: 'Chính xác! Mùa thu năm Canh Tuất 1010, vua Lý Thái Tổ dời đô về Đại La, thấy rồng vàng bay lên nên đặt tên là Thăng Long (Rồng bay lên).'
+            },
+            {
+                question: 'Công trình kiến trúc nào trong Văn Miếu - Quốc Tử Giám được chọn làm biểu tượng chính thức của Thủ đô Hà Nội?',
+                options: [
+                    'A. Tháp Bút',
+                    'B. Cầu Thê Húc',
+                    'C. Khuê Văn Các',
+                    'D. Đoan Môn'
+                ],
+                correctIndex: 2,
+                explanation: 'Tuyệt vời! Khuê Văn Các (xây dựng năm 1805) với kiến trúc cửa tròn tỏa tia sáng tượng trưng cho sao Khuê – ngôi sao chủ về văn học và trí tuệ.'
+            },
+            {
+                question: 'Thức quà mùa thu nổi tiếng của Hà Nội được làm từ hạt nếp non, bọc trong lá sen xanh và buộc bằng sợi rơm nếp là món gì?',
+                options: [
+                    'A. Bánh chưng Tranh Khúc',
+                    'B. Cốm Làng Vòng',
+                    'C. Bánh gio Tây Đình',
+                    'D. Chè lam Thạch Xá'
+                ],
+                correctIndex: 1,
+                explanation: 'Chuẩn không cần chỉnh! Cốm Làng Vòng (Dịch Vọng, Cầu Giấy) là tinh hoa quà thu Hà Nội, ăn kèm chuối tiêu chín trứng quốc thì ngon tuyệt hảo.'
+            },
+            {
+                question: 'Con phố cổ nào tại Hà Nội được đặt tên theo chính món đặc sản cá lăng nướng ăn kèm thì là và mắm tôm ra đời từ năm 1871?',
+                options: [
+                    'A. Phố Hàng Mã',
+                    'B. Phố Chả Cá',
+                    'C. Phố Tạ Hiện',
+                    'D. Phố Lò Đúc'
+                ],
+                correctIndex: 1,
+                explanation: 'Quá giỏi! Phố Hàng Sơn xưa đã được người dân gọi quen thành Phố Chả Cá để tôn vinh món Chả Cá Lã Vọng trứ danh.'
+            },
+            {
+                question: 'Vào năm 1999, tổ chức UNESCO đã trao tặng danh hiệu cao quý nào cho Thủ đô Hà Nội?',
+                options: [
+                    'A. Thành phố Vì Hòa Bình',
+                    'B. Kinh đô Ánh sáng Châu Á',
+                    'C. Thành phố Cảng Di sản',
+                    'D. Đô thị Cổ kính nhất Đông Nam Á'
+                ],
+                correctIndex: 0,
+                explanation: 'Xuất sắc! Ngày 16/7/1999, Hà Nội vinh dự trở thành thành phố đầu tiên tại Châu Á - Thái Bình Dương được UNESCO trao tặng danh hiệu "Thành phố vì hòa bình".'
+            }
+        ];
+
+        // ==================== QUẢN LÝ HIỂN THỊ & BỘ LỌC ĐỊA ĐIỂM ====================
+        const placesGrid = document.getElementById('places-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderPlaces(filterCategory = 'all') {
+            const filtered = filterCategory === 'all' 
+                ? PLACES_DATA 
+                : PLACES_DATA.filter(item => item.category === filterCategory);
+
+            placesGrid.innerHTML = filtered.map(place => `
+                <article class="place-card bg-white rounded-3xl overflow-hidden shadow-soft border border-amber-100 flex flex-col justify-between">
+                    <div>
+                        <!-- Ảnh địa điểm + Nhãn danh mục -->
+                        <div class="relative h-56 overflow-hidden bg-stone-200">
+                            <img src="${place.image}" 
+                                 alt="${place.name}" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x500/B91C1C/FDFBF7?text=${encodeURIComponent(place.name)}';"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-stone-950/60 via-transparent to-transparent"></div>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-hanoi-red shadow-sm">
+                                ${place.categoryLabel}
+                            </span>
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-stone-900/80 text-amber-300 backdrop-blur-sm">
+                                <i class="fa-solid fa-cube mr-1"></i> Góc nhìn 3D
+                            </span>
+                        </div>
+
+                        <!-- Nội dung thẻ -->
+                        <div class="p-6 space-y-3.5">
+                            <h3 class="font-serif text-xl font-bold text-stone-900 leading-snug">
+                                ${place.name}
+                            </h3>
+                            
+                            <div class="space-y-2 text-sm">
+                                <p class="text-stone-600 leading-relaxed">
+                                    <span class="font-bold text-stone-800"><i class="fa-solid fa-star text-amber-500 mr-1.5"></i>Điểm nổi bật:</span>
+                                    ${place.highlight}
+                                </p>
+                                <p class="text-stone-600 leading-relaxed bg-amber-50/90 p-2.5 rounded-xl border border-amber-100">
+                                    <span class="font-bold text-hanoi-red"><i class="fa-solid fa-utensils mr-1.5"></i>Đặc sản phải thử:</span>
+                                    ${place.mustTryFood}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Nút Xem chi tiết -->
+                    <div class="px-6 pb-6 pt-1">
+                        <button onclick="openDetailModal('place', '${place.id}')" 
+                                class="w-full py-3.5 px-5 rounded-2xl bg-stone-900 hover:bg-hanoi-red text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 shadow-sm">
+                            <span>Xem chi tiết & Không gian 3D</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Sự kiện bấm nút lọc
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-hanoi-red', 'text-white');
+                    b.classList.add('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                });
+                btn.classList.add('active', 'bg-hanoi-red', 'text-white');
+                btn.classList.remove('bg-white', 'text-stone-700', 'border', 'border-stone-200');
+                
+                renderPlaces(btn.dataset.filter);
+            });
+        });
+
+        // ==================== RENDER GÓC ẨM THỰC ĐẶC SẮC ====================
+        const foodGrid = document.getElementById('food-grid');
+
+        function renderFoods() {
+            foodGrid.innerHTML = FOODS_DATA.map(food => `
+                <article class="place-card bg-white rounded-3xl overflow-hidden shadow-soft border border-amber-100 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 overflow-hidden bg-stone-200">
+                            <img src="${food.image}" 
+                                 alt="${food.name}" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/800x500/D97706/FDFBF7?text=${encodeURIComponent(food.name)}';"
+                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-500 text-white shadow-sm">
+                                ${food.tag}
+                            </span>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="font-serif text-xl font-bold text-stone-900">${food.name}</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">${food.desc}</p>
+                            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 text-xs text-stone-700">
+                                <span class="font-bold text-hanoi-jade block mb-0.5"><i class="fa-solid fa-map-pin mr-1"></i> Địa chỉ thưởng thức chuẩn vị:</span>
+                                ${food.place}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openDetailModal('food', '${food.id}')" 
+                                class="w-full py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-500 text-amber-900 hover:text-white font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                            <span>Bí quyết thưởng thức & Cách làm</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==================== MODAL CHI TIẾT & TRẢI NGHIỆM 3D TƯƠNG TÁC ====================
+        const detailModal = document.getElementById('detail-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const panoramaStage = document.getElementById('panorama-stage');
+        const modal3dImage = document.getElementById('modal-3d-image');
+        const toggleZoomBtn = document.getElementById('toggle-zoom-3d');
+        const reset3dBtn = document.getElementById('reset-3d-btn');
+
+        let isDragging3D = false;
+        let startX = 0, startY = 0;
+        let rotX = 0, rotY = 0;
+        let isZoomed3D = false;
+
+        function update3DTransform() {
+            const scaleVal = isZoomed3D ? 1.25 : 1.05;
+            panoramaStage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+            modal3dImage.style.transform = `scale(${scaleVal}) translateX(${-rotY * 1.2}px) translateY(${rotX * 1.2}px)`;
+        }
+
+        function reset3DState() {
+            rotX = 0;
+            rotY = 0;
+            isZoomed3D = false;
+            toggleZoomBtn.innerHTML = '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Phóng to';
+            update3DTransform();
+        }
+
+        // Sự kiện chuột cho khung 3D
+        panoramaStage.addEventListener('mousedown', (e) => {
+            isDragging3D = true;
+            startX = e.clientX;
+            startY = e.clientY;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging3D) return;
+            const deltaX = e.clientX - startX;
+            const deltaY = e.clientY - startY;
+            rotY = Math.max(-22, Math.min(22, deltaX * 0.15));
+            rotX = Math.max(-14, Math.min(14, -deltaY * 0.15));
+            update3DTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging3D = false;
+        });
+
+        // Sự kiện cảm ứng (Touch) trên điện thoại cho khung 3D
+        panoramaStage.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+                isDragging3D = true;
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }
+        }, { passive: true });
+
+        panoramaStage.addEventListener('touchmove', (e) => {
+            if (!isDragging3D || e.touches.length !== 1) return;
+            const deltaX = e.touches[0].clientX - startX;
+            const deltaY = e.touches[0].clientY - startY;
+            rotY = Math.max(-22, Math.min(22, deltaX * 0.2));
+            rotX = Math.max(-14, Math.min(14, -deltaY * 0.2));
+            update3DTransform();
+        }, { passive: true });
+
+        panoramaStage.addEventListener('touchend', () => {
+            isDragging3D = false;
+        });
+
+        toggleZoomBtn.addEventListener('click', () => {
+            isZoomed3D = !isZoomed3D;
+            toggleZoomBtn.innerHTML = isZoomed3D 
+                ? '<i class="fa-solid fa-magnifying-glass-minus mr-1"></i> Thu nhỏ' 
+                : '<i class="fa-solid fa-magnifying-glass-plus mr-1"></i> Phóng to';
+            update3DTransform();
+        });
+
+        reset3dBtn.addEventListener('click', reset3DState);
+
+        // Hàm mở Modal Chi tiết
+        window.openDetailModal = function(type, id) {
+            const item = type === 'place' 
+                ? PLACES_DATA.find(p => p.id === id) 
+                : FOODS_DATA.find(f => f.id === id);
+
+            if (!item) return;
+
+            reset3DState();
+
+            document.getElementById('modal-category-badge').textContent = type === 'place' ? item.categoryLabel : item.tag;
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-subtitle').innerHTML = `<i class="fa-solid fa-location-dot text-hanoi-red"></i> <span>${type === 'place' ? item.location : item.place}</span>`;
+
+            // Thiết lập góc nhìn 3D đầu tiên
+            const firstView = item.views3D[0];
+            modal3dImage.src = firstView.img;
+            modal3dImage.onerror = function() {
+                this.onerror = null;
+                this.src = `https://placehold.co/1000x600/1C1917/FCD34D?text=${encodeURIComponent(item.name)}`;
+            };
+            document.getElementById('modal-3d-angle-label').textContent = `Góc nhìn 3D: ${firstView.label}`;
+            document.getElementById('modal-3d-caption').textContent = firstView.caption;
+
+            // Render các nút chuyển góc nhìn 3D
+            const anglesContainer = document.getElementById('modal-view-angles');
+            anglesContainer.innerHTML = item.views3D.map((view, idx) => `
+                <button type="button" onclick="switch3DAngle('${type}', '${id}', ${idx})" 
+                        class="angle-switch-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${idx === 0 ? 'bg-amber-400 text-stone-950' : 'bg-white/10 text-stone-200 hover:bg-white/20'}">
+                    <i class="fa-solid fa-eye mr-1"></i> ${view.label}
+                </button>
+            `).join('');
+
+            // Lịch sử / Văn hóa
+            document.getElementById('modal-history-heading').innerHTML = type === 'place' 
+                ? '<i class="fa-solid fa-book-open"></i> Giá trị Lịch sử & Văn hóa'
+                : '<i class="fa-solid fa-scroll"></i> Câu chuyện Nguồn gốc Món ăn';
+            document.getElementById('modal-history-text').textContent = item.history;
+
+            // Đặc sản & Cách làm
+            document.getElementById('modal-food-title').textContent = item.foodDetail.name;
+            document.getElementById('modal-food-flavor').textContent = item.foodDetail.flavor;
+            document.getElementById('modal-food-eat').textContent = ' ' + item.foodDetail.howToEat;
+            document.getElementById('modal-food-recipe').textContent = ' ' + item.foodDetail.simpleRecipe;
+
+            // Mẹo du lịch
+            document.getElementById('modal-tips-list').innerHTML = item.tips.map(tip => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-hanoi-jade mt-1 shrink-0"></i>
+                    <span>${tip}</span>
+                </li>
+            `).join('');
+
+            // Tags nổi bật
+            document.getElementById('modal-highlights-tags').innerHTML = item.tags.map(tag => `
+                <span class="px-3 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-semibold">
+                    #${tag}
+                </span>
+            `).join('');
+
+            detailModal.classList.remove('hidden');
+            detailModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.switch3DAngle = function(type, id, viewIndex) {
+            const item = type === 'place' 
+                ? PLACES_DATA.find(p => p.id === id) 
+                : FOODS_DATA.find(f => f.id === id);
+            const view = item.views3D[viewIndex];
+            if (!view) return;
+
+            reset3DState();
+            modal3dImage.src = view.img;
+            document.getElementById('modal-3d-angle-label').textContent = `Góc nhìn 3D: ${view.label}`;
+            document.getElementById('modal-3d-caption').textContent = view.caption;
+
+            document.querySelectorAll('.angle-switch-btn').forEach((btn, idx) => {
+                if (idx === viewIndex) {
+                    btn.className = 'angle-switch-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-amber-400 text-stone-950';
+                } else {
+                    btn.className = 'angle-switch-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white/10 text-stone-200 hover:bg-white/20';
+                }
+            });
+        };
+
+        function closeModal() {
+            detailModal.classList.add('hidden');
+            detailModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtn.addEventListener('click', closeModal);
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) closeModal();
+        });
+
+        // ==================== MINI-GAME QUIZ: THỬ TÀI THỔ ĐỊA ====================
+        let currentQuestionIdx = 0;
+        let quizScore = 0;
+        let hasAnsweredCurrent = false;
+
+        const startScreen = document.getElementById('quiz-start-screen');
+        const playScreen = document.getElementById('quiz-play-screen');
+        const resultScreen = document.getElementById('quiz-result-screen');
+
+        const startQuizBtn = document.getElementById('start-quiz-btn');
+        const restartQuizBtn = document.getElementById('restart-quiz-btn');
+        const nextQuestionBtn = document.getElementById('next-question-btn');
+
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            quizScore = 0;
+            startScreen.classList.add('hidden');
+            resultScreen.classList.add('hidden');
+            playScreen.classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            hasAnsweredCurrent = false;
+            const q = QUIZ_QUESTIONS[currentQuestionIdx];
+
+            document.getElementById('quiz-progress-text').textContent = `Câu ${currentQuestionIdx + 1} / ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+            document.getElementById('quiz-score-badge').textContent = `Điểm: ${quizScore}`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.classList.add('hidden');
+            nextQuestionBtn.classList.add('hidden');
+            nextQuestionBtn.classList.remove('inline-flex');
+
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = q.options.map((opt, idx) => `
+                <button type="button" onclick="selectQuizOption(${idx})" 
+                        class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-stone-200 hover:border-hanoi-red hover:bg-red-50/40 font-semibold text-sm sm:text-base text-stone-800 transition-all flex items-center justify-between">
+                    <span>${opt}</span>
+                    <span class="opt-status-icon"></span>
+                </button>
+            `).join('');
+        }
+
+        window.selectQuizOption = function(selectedIdx) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = QUIZ_QUESTIONS[currentQuestionIdx];
+            const isCorrect = selectedIdx === q.correctIndex;
+            if (isCorrect) quizScore++;
+
+            document.getElementById('quiz-score-badge').textContent = `Điểm: ${quizScore}`;
+
+            const optionBtns = document.querySelectorAll('.quiz-opt-btn');
+            optionBtns.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-hanoi-red', 'hover:bg-red-50/40');
+                const iconSpan = btn.querySelector('.opt-status-icon');
+
+                if (idx === q.correctIndex) {
+                    btn.classList.remove('border-stone-200');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+                    iconSpan.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.classList.remove('border-stone-200');
+                    btn.classList.add('border-red-500', 'bg-red-50', 'text-red-900');
+                    iconSpan.innerHTML = '<i class="fa-solid fa-circle-xmark text-red-600 text-lg"></i>';
+                } else {
+                    btn.classList.add('opacity-60');
+                }
+            });
+
+            // Hiển thị giải thích
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackDesc = document.getElementById('quiz-feedback-desc');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'bg-amber-50', 'border-amber-200');
+            if (isCorrect) {
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200');
+                feedbackTitle.className = 'font-bold mb-1 text-emerald-800';
+                feedbackTitle.innerHTML = '<i class="fa-solid fa-sparkles mr-1"></i> Tuyệt vời! Bạn đã trả lời đúng!';
+            } else {
+                feedbackBox.classList.add('bg-amber-50', 'border-amber-200');
+                feedbackTitle.className = 'font-bold mb-1 text-amber-900';
+                feedbackTitle.innerHTML = '<i class="fa-solid fa-lightbulb mr-1"></i> Suýt chút nữa rồi! Cùng ghi nhớ nhé:';
+            }
+            feedbackDesc.textContent = q.explanation;
+
+            // Hiện nút tiếp theo
+            nextQuestionBtn.querySelector('span').textContent = currentQuestionIdx === QUIZ_QUESTIONS.length - 1 ? 'Xem kết quả' : 'Câu tiếp theo';
+            nextQuestionBtn.classList.remove('hidden');
+            nextQuestionBtn.classList.add('inline-flex');
+        };
+
+        nextQuestionBtn.addEventListener('click', () => {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < QUIZ_QUESTIONS.length) {
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        });
+
+        function showQuizResult() {
+            playScreen.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            const rankTitle = document.getElementById('result-rank-title');
+            const scoreSummary = document.getElementById('result-score-summary');
+            const resultMsg = document.getElementById('result-message');
+            const iconBox = document.getElementById('result-icon-box');
+
+            scoreSummary.textContent = `Bạn đã trả lời đúng ${quizScore} / ${QUIZ_QUESTIONS.length} câu hỏi!`;
+
+            if (quizScore >= 4) {
+                rankTitle.textContent = 'Chuyên Gia Thổ Địa Hà Nội';
+                resultMsg.textContent = 'Xuất sắc! Bạn am hiểu sâu sắc từ lịch sử Thăng Long ngàn năm đến tinh hoa ẩm thực phố cổ. Xứng danh hướng dẫn viên nhí tài ba!';
+                iconBox.innerHTML = '<i class="fa-solid fa-crown"></i>';
+            } else if (quizScore >= 2) {
+                rankTitle.textContent = 'Nhà Thám Hiểm Phố Cổ';
+                resultMsg.textContent = 'Rất đáng khen! Bạn đã nắm được nhiều nét văn hóa đặc trưng của Thủ đô. Hãy khám phá thêm các thẻ di tích phía trên để đạt điểm tuyệt đối nhé!';
+                iconBox.innerHTML = '<i class="fa-solid fa-compass"></i>';
+            } else {
+                rankTitle.textContent = 'Tân Binh Thủ Đô';
+                resultMsg.textContent = 'Chào mừng bạn đến với hành trình khám phá Hà Nội! Hãy dạo một vòng qua các mục Di tích 3D và Góc Ẩm thực rồi thử sức lại nhé!';
+                iconBox.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+            }
+        }
+
+        startQuizBtn.addEventListener('click', startQuiz);
+        restartQuizBtn.addEventListener('click', startQuiz);
+
+        // ==================== MOBILE MENU TOGGLE ====================
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // ==================== KHỞI TẠO TRANG ====================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderPlaces('all');
+            renderFoods();
+        });
+    </script>
+</body>
+</html>
